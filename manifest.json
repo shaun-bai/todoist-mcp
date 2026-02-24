@@ -20,13 +20,18 @@
     }
   },
   "tools": [
-    { "name": "get_project",    "description": "Get details about the configured project" },
-    { "name": "get_tasks",      "description": "Get all tasks from the project" },
-    { "name": "get_sections",   "description": "Get sections within the project" },
-    { "name": "create_task",    "description": "Create a new task in the project" },
-    { "name": "update_task",    "description": "Update an existing task" },
-    { "name": "complete_task",  "description": "Mark a task as complete" },
-    { "name": "delete_task",    "description": "Delete a task" }
+    { "name": "get_project",      "description": "Get details about the configured project" },
+    { "name": "get_tasks",        "description": "Get tasks from the project" },
+    { "name": "get_sections",     "description": "Get sections within the project" },
+    { "name": "create_task",      "description": "Create a new task in the project" },
+    { "name": "update_task",      "description": "Update an existing task" },
+    { "name": "complete_task",    "description": "Mark a task as complete" },
+    { "name": "delete_task",      "description": "Delete a task (auto-archived locally)" },
+    { "name": "get_reminders",    "description": "Get reminders for a task or project" },
+    { "name": "add_reminder",     "description": "Set a reminder on a task" },
+    { "name": "delete_reminder",  "description": "Remove a reminder" },
+    { "name": "get_comments",     "description": "Get comments on a task" },
+    { "name": "add_comment",      "description": "Post a comment to a task" }
   ],
   "user_config": {
     "api_token": {
