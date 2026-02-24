@@ -1,0 +1,4 @@
+node_modules/
+dist/
+deleted-tasks-archive.json
+.env

@@ -1,0 +1,46 @@
+{
+  "dxt_version": "0.1",
+  "name": "todoist-mcp",
+  "display_name": "Todoist (Work Tasks)",
+  "version": "1.0.0",
+  "description": "Access and manage tasks in your Todoist Work Tasks project",
+  "author": {
+    "name": "Shaun Bai"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "dist/bundle.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/bundle.js"],
+      "env": {
+        "TODOIST_API_TOKEN": "${user_config.api_token}",
+        "TODOIST_PROJECT_ID": "${user_config.project_id}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "get_project",    "description": "Get details about the configured project" },
+    { "name": "get_tasks",      "description": "Get all tasks from the project" },
+    { "name": "get_sections",   "description": "Get sections within the project" },
+    { "name": "create_task",    "description": "Create a new task in the project" },
+    { "name": "update_task",    "description": "Update an existing task" },
+    { "name": "complete_task",  "description": "Mark a task as complete" },
+    { "name": "delete_task",    "description": "Delete a task" }
+  ],
+  "user_config": {
+    "api_token": {
+      "type": "string",
+      "title": "Todoist API Token",
+      "description": "Found in Todoist → Settings → Integrations → Developer",
+      "sensitive": true,
+      "required": true
+    },
+    "project_id": {
+      "type": "string",
+      "title": "Project ID",
+      "description": "The ID of the project to scope access to",
+      "required": true
+    }
+  }
+}
