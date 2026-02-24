@@ -21,6 +21,8 @@ function archiveTask(task: Record<string, unknown>) {
     archive = [];
   }
   archive.push({ ...task, deleted_at: new Date().toISOString() });
+  // Keep only the most recent 500 entries
+  if (archive.length > 500) archive = archive.slice(-500);
   writeFileSync(ARCHIVE_PATH, JSON.stringify(archive, null, 2), "utf8");
 }
 
