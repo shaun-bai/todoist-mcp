@@ -11,9 +11,15 @@ const ARCHIVE_PATH = join(
 );
 
 function archiveTask(task: Record<string, unknown>) {
-  const archive = existsSync(ARCHIVE_PATH)
-    ? JSON.parse(readFileSync(ARCHIVE_PATH, "utf8")) as unknown[]
-    : [];
+  let archive: unknown[] = [];
+  try {
+    if (existsSync(ARCHIVE_PATH)) {
+      archive = JSON.parse(readFileSync(ARCHIVE_PATH, "utf8")) as unknown[];
+    }
+  } catch {
+    // Corrupted file — start fresh rather than blocking the delete
+    archive = [];
+  }
   archive.push({ ...task, deleted_at: new Date().toISOString() });
   writeFileSync(ARCHIVE_PATH, JSON.stringify(archive, null, 2), "utf8");
 }
