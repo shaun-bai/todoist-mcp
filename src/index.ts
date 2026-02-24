@@ -389,11 +389,18 @@ server.tool(
 
 server.tool(
   "delete_reminder",
-  "Delete a reminder by its ID.",
+  "Delete a reminder by its ID. The reminder must belong to a task in the configured project.",
   {
     reminder_id: z.string().describe("The ID of the reminder to delete"),
   },
   async ({ reminder_id }) => {
+    // Verify the reminder belongs to a task in the project
+    const syncData = await syncFetch({ sync_token: "*", resource_types: ["reminders"] });
+    const reminders = (syncData.reminders ?? []) as Record<string, unknown>[];
+    const reminder = reminders.find((r) => r.id === reminder_id);
+    if (!reminder) throw new Error(`Reminder ${reminder_id} not found.`);
+    await assertTaskInProject(reminder.item_id as string);
+
     const data = await syncFetch({
       commands: [{
         type: "reminder_delete",
